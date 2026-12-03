@@ -13,15 +13,16 @@ Manifest，下载加密的应用 Release，并在容器内完成校验、解密�
 ## 当前发布
 
 <!-- AVDB-OTA-CURRENT-RELEASE:START -->
-- Release：[`20261128-2247`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261128-2247)
-- Manifest：[`manifest.json`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261128-2247/manifest.json)
-- 版本：`20261128-2247`
-- 加密包：[`avdb-20261128-2247.pkg.enc`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261128-2247/avdb-20261128-2247.pkg.enc)
+- Release：[`20261203-2052`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261203-2052)
+- Manifest：[`manifest.json`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261203-2052/manifest.json)
+- 版本：`20261203-2052`
+- 加密包：[`avdb-20261203-2052.pkg.enc`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261203-2052/avdb-20261203-2052.pkg.enc)
 - 签名算法：Ed25519
 - 签名 `key_id`：`2026-next`
 - 加密算法：AES-256-GCM
 - 应用内 OTA 最低镜像版本：`20261118-0000`
 - 更新摘要：
+  修复 Emby 重名演员合并时部分影片漏处理的问题，遇到临时保存失败会核对后自动重试。
   限制 JavDB 评论资源的后台队列，减少扫描大量评论时的内存占用。
   降低排行榜、TOP 250 和新种自动订阅检查历史记录时的内存占用。
   降低演员、系列等聚合订阅检查历史记录和 Emby 入库状态时的内存占用。
@@ -41,7 +42,6 @@ Manifest，下载加密的应用 Release，并在容器内完成校验、解密�
   降低 Emby 刷新大型媒体库时清理旧索引的内存占用。
   限制 JavDB 批量订阅检查的排队数量，减少大量订阅时的内存占用。
   降低定时下载回溯大量资源时的内存占用。
-  订阅检查完成后及时回收空闲锁，降低长期运行的内存占用。
 - 公钥 keyring：[`ota-signing-keyring.json`](./ota-signing-keyring.json)
 <!-- AVDB-OTA-CURRENT-RELEASE:END -->
 
