@@ -13,15 +13,16 @@ Manifest，下载加密的应用 Release，并在容器内完成校验、解密�
 ## 当前发布
 
 <!-- AVDB-OTA-CURRENT-RELEASE:START -->
-- Release：[`20261205-1058`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261205-1058)
-- Manifest：[`manifest.json`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261205-1058/manifest.json)
-- 版本：`20261205-1058`
-- 加密包：[`avdb-20261205-1058.pkg.enc`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261205-1058/avdb-20261205-1058.pkg.enc)
+- Release：[`20261206-1134`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261206-1134)
+- Manifest：[`manifest.json`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261206-1134/manifest.json)
+- 版本：`20261206-1134`
+- 加密包：[`avdb-20261206-1134.pkg.enc`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261206-1134/avdb-20261206-1134.pkg.enc)
 - 签名算法：Ed25519
 - 签名 `key_id`：`2026-next`
 - 加密算法：AES-256-GCM
 - 应用内 OTA 最低镜像版本：`20261118-0000`
 - 更新摘要：
+  X1080X 新增「LTX」爬取选项，资源与已有的「LTX破解」分开归类。
   适配 JavDB 新图床，修复封面、缩略图、剧照和演员头像无法显示的问题，兼容旧图片地址。
   LTX 资源包只附带 Telegram 原图地址，由接收端按需下载，减少更新包体积。
   旧资源包中的多个链接也会合并，前提是频道原图能确认它们来自同一条 Telegram 消息。
@@ -41,7 +42,6 @@ Manifest，下载加密的应用 Release，并在容器内完成校验、解密�
   降低启动时修复缺失 LTX 和 FT.A.V 番号的内存占用。
   降低启动时根据 Telegram 历史补齐 LTX 资源标签的内存占用。
   降低撤回 Telegram 导出资源时核对历史回执的内存占用。
-  降低在线更新和导入大型演员映射表时的内存占用。
 - 公钥 keyring：[`ota-signing-keyring.json`](./ota-signing-keyring.json)
 <!-- AVDB-OTA-CURRENT-RELEASE:END -->
 
