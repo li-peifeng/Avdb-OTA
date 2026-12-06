@@ -13,15 +13,16 @@ Manifest，下载加密的应用 Release，并在容器内完成校验、解密�
 ## 当前发布
 
 <!-- AVDB-OTA-CURRENT-RELEASE:START -->
-- Release：[`20261206-2109`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261206-2109)
-- Manifest：[`manifest.json`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261206-2109/manifest.json)
-- 版本：`20261206-2109`
-- 加密包：[`avdb-20261206-2109.pkg.enc`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261206-2109/avdb-20261206-2109.pkg.enc)
+- Release：[`20261207-0051`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261207-0051)
+- Manifest：[`manifest.json`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261207-0051/manifest.json)
+- 版本：`20261207-0051`
+- 加密包：[`avdb-20261207-0051.pkg.enc`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261207-0051/avdb-20261207-0051.pkg.enc)
 - 签名算法：Ed25519
 - 签名 `key_id`：`2026-next`
 - 加密算法：AES-256-GCM
 - 应用内 OTA 最低镜像版本：`20261118-0000`
 - 更新摘要：
+  TG 资源入库时优先复用可用的缓存封面，已有封面的资源不再等待补图。
   资源库按精确番号判定是否入库并显示媒体库名，按资源哈希判定是否已下载。
   入库和下载筛选各保留两种状态，已入库和未入库均可选媒体库。移除同号分类和按文件大小匹配设置。
   修复 Telegram 资源自动入库长时间排队的问题：资源先入库，封面在后台补齐，监控页可查看待入库和待补封面的数量。
@@ -41,7 +42,6 @@ Manifest，下载加密的应用 Release，并在容器内完成校验、解密�
   降低 Telegram 机器人补查回复和处理大量待重试取链任务时的内存占用。
   降低 Emby 批量补齐演员信息时的内存占用，取消后停止排队。
   限制 Telegram AI 封面缓存数量，减少长期运行时的内存增长。
-  降低启动时补关联旧 Telegram 下载记录的内存占用。
 - 公钥 keyring：[`ota-signing-keyring.json`](./ota-signing-keyring.json)
 <!-- AVDB-OTA-CURRENT-RELEASE:END -->
 
