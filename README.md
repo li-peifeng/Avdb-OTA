@@ -13,15 +13,18 @@ Manifest，下载加密的应用 Release，并在容器内完成校验、解密�
 ## 当前发布
 
 <!-- AVDB-OTA-CURRENT-RELEASE:START -->
-- Release：[`20261209-1209`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261209-1209)
-- Manifest：[`manifest.json`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261209-1209/manifest.json)
-- 版本：`20261209-1209`
-- 加密包：[`avdb-20261209-1209.pkg.enc`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261209-1209/avdb-20261209-1209.pkg.enc)
+- Release：[`20261209-2150`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261209-2150)
+- Manifest：[`manifest.json`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261209-2150/manifest.json)
+- 版本：`20261209-2150`
+- 加密包：[`avdb-20261209-2150.pkg.enc`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261209-2150/avdb-20261209-2150.pkg.enc)
 - 签名算法：Ed25519
 - 签名 `key_id`：`2026-next`
 - 加密算法：AES-256-GCM
-- 应用内 OTA 最低镜像版本：`20261118-0000`
+- 应用内 OTA 最低镜像版本：`20261209-2150`
+- 需要更新镜像的文件：`launcher/avdb_launcher.py`
 - 更新摘要：
+  应用内升级默认最多等待新版本启动 120 秒，避免启动较慢时过早回滚。
+  JavDB 账号密码登录新增图形验证码，适配新版登录流程。
   修复 PostgreSQL 下资源较多时筛选已下载、未下载或指定 Emby 媒体库报错的问题。
   TG 资源入库时优先复用可用的缓存封面，已有封面的资源不再等待补图。
   资源库按精确番号判定是否入库并显示媒体库名，按资源哈希判定是否已下载。
@@ -40,8 +43,6 @@ Manifest，下载加密的应用 Release，并在容器内完成校验、解密�
   降低在线资源查询入库状态和统计磁力、ED2K 链接数量时的内存占用。
   降低按 Emby 入库状态筛选资源及浏览同系列资源时的内存占用。
   降低浏览资源列表和打开详情时，匹配 Emby 入库状态的内存占用。
-  降低 Telegram 机器人补查回复和处理大量待重试取链任务时的内存占用。
-  降低 Emby 批量补齐演员信息时的内存占用，取消后停止排队。
 - 公钥 keyring：[`ota-signing-keyring.json`](./ota-signing-keyring.json)
 <!-- AVDB-OTA-CURRENT-RELEASE:END -->
 
