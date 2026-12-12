@@ -13,15 +13,18 @@ Manifest，下载加密的应用 Release，并在容器内完成校验、解密�
 ## 当前发布
 
 <!-- AVDB-OTA-CURRENT-RELEASE:START -->
-- Release：[`20261212-1422`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261212-1422)
-- Manifest：[`manifest.json`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261212-1422/manifest.json)
-- 版本：`20261212-1422`
-- 加密包：[`avdb-20261212-1422.pkg.enc`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261212-1422/avdb-20261212-1422.pkg.enc)
+- Release：[`20261212-2032`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261212-2032)
+- Manifest：[`manifest.json`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261212-2032/manifest.json)
+- 版本：`20261212-2032`
+- 加密包：[`avdb-20261212-2032.pkg.enc`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261212-2032/avdb-20261212-2032.pkg.enc)
 - 签名算法：Ed25519
 - 签名 `key_id`：`2026-next`
 - 加密算法：AES-256-GCM
 - 应用内 OTA 最低镜像版本：`20261209-2150`
 - 更新摘要：
+  订阅站点新增 LTXJAV，该站全部资源均按 LTX 破解匹配，支持“只限 LTX”和“LTX 破解优先”。
+  多链接资源卡片可选单条或全部下载，开启快捷下载后选好链接即可直接推送。
+  LTXJAV 按 TG 频道发布时间从新到旧排列，保留消息中的发行日期，加快打开版块和翻页的速度。
   修复 CD2 重复下载时误报成功的问题，已存在的任务会提示“下载失败：任务重复”。
   修复 LTXJAV 读取 TG 原帖照片时排队超时的问题，合并查询积压的原帖，网络异常后继续重试补图。
   修复 PostgreSQL 大型资源库筛选“未入库”或“未下载”时长时间卡住的问题，同时加快“已入库”筛选和翻页。
@@ -39,9 +42,6 @@ Manifest，下载加密的应用 Release，并在容器内完成校验、解密�
   应用内升级默认最多等待新版本启动 120 秒，避免启动较慢时过早回滚。
   JavDB 账号密码登录新增图形验证码，适配新版登录流程。
   修复 PostgreSQL 下资源较多时筛选已下载、未下载或指定 Emby 媒体库报错的问题。
-  TG 资源入库时优先复用可用的缓存封面，已有封面的资源不再等待补图。
-  资源库按精确番号判定是否入库并显示媒体库名，按资源哈希判定是否已下载。
-  入库和下载筛选各保留两种状态，已入库和未入库均可选媒体库。移除同号分类和按文件大小匹配设置。
 - 公钥 keyring：[`ota-signing-keyring.json`](./ota-signing-keyring.json)
 <!-- AVDB-OTA-CURRENT-RELEASE:END -->
 
