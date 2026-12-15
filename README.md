@@ -13,14 +13,14 @@ Manifest，下载加密的应用 Release，并在容器内完成校验、解密�
 ## 当前发布
 
 <!-- AVDB-OTA-CURRENT-RELEASE:START -->
-- Release：[`20261215-1300`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261215-1300)
-- Manifest：[`manifest.json`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261215-1300/manifest.json)
-- 版本：`20261215-1300`
-- 加密包：[`avdb-20261215-1300.pkg.enc`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261215-1300/avdb-20261215-1300.pkg.enc)
+- Release：[`20261215-1439`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261215-1439)
+- Manifest：[`manifest.json`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261215-1439/manifest.json)
+- 版本：`20261215-1439`
+- 加密包：[`avdb-20261215-1439.pkg.enc`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261215-1439/avdb-20261215-1439.pkg.enc)
 - 签名算法：Ed25519
 - 签名 `key_id`：`2026-next`
 - 加密算法：AES-256-GCM
-- 应用内 OTA 最低镜像版本：`20261215-1300`
+- 应用内 OTA 最低镜像版本：`20261215-1439`
 - 需要更新镜像的文件：`.dockerignore`
 - 更新摘要：
   适配新版 JavDB App 接口，恢复登录、搜索和资源查询。此前使用网页登录的用户请重新登录一次。
