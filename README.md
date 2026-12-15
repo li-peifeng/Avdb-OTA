@@ -13,15 +13,19 @@ Manifest，下载加密的应用 Release，并在容器内完成校验、解密�
 ## 当前发布
 
 <!-- AVDB-OTA-CURRENT-RELEASE:START -->
-- Release：[`20261214-0056`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261214-0056)
-- Manifest：[`manifest.json`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261214-0056/manifest.json)
-- 版本：`20261214-0056`
-- 加密包：[`avdb-20261214-0056.pkg.enc`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261214-0056/avdb-20261214-0056.pkg.enc)
+- Release：[`20261215-1300`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261215-1300)
+- Manifest：[`manifest.json`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261215-1300/manifest.json)
+- 版本：`20261215-1300`
+- 加密包：[`avdb-20261215-1300.pkg.enc`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261215-1300/avdb-20261215-1300.pkg.enc)
 - 签名算法：Ed25519
 - 签名 `key_id`：`2026-next`
 - 加密算法：AES-256-GCM
-- 应用内 OTA 最低镜像版本：`20261209-2150`
+- 应用内 OTA 最低镜像版本：`20261215-1300`
+- 需要更新镜像的文件：`.dockerignore`
 - 更新摘要：
+  适配新版 JavDB App 接口，恢复登录、搜索和资源查询。此前使用网页登录的用户请重新登录一次。
+  修复 JavDB App 签名失败时误判账号失效的问题，切换登录失败时保留原账号。
+  修复 LTXJAV 筛选「未下载」或「已下载」时卡住的问题，加载失败后可直接重试。
   修复 X1080X「国内成人」等分类在首页误报页面异常的问题，未登录或缺少会员权限时会提示具体原因。
   多链接资源卡片可选单条或全部下载，开启快捷下载后选好链接即可直接推送。
   移除 FT.A.V 并自动清理旧数据。
@@ -39,9 +43,6 @@ Manifest，下载加密的应用 Release，并在容器内完成校验、解密�
   加快资源列表翻页，以及按已入库、已下载状态筛选资源。
   加快订阅和影片详情查找本地磁链，缩短 LTX 归档查找 ED2K 原始文件名的等待时间。
   手机浏览资源列表时滚动更顺畅，打开同号资源弹窗时减少重复请求。
-  加快数据库设置页的番号统计和首页演员计数，减少演员列表翻页时的等待。
-  修复 Emby 删除文件夹后，影片删除通知漏显示媒体类型的问题。
-  修复 Emby 洗版时只通知删除文件夹目录 ID 时，Avdb 漏处理文件夹内影片的问题。
 - 公钥 keyring：[`ota-signing-keyring.json`](./ota-signing-keyring.json)
 <!-- AVDB-OTA-CURRENT-RELEASE:END -->
 
