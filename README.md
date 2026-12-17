@@ -13,15 +13,17 @@ Manifest，下载加密的应用 Release，并在容器内完成校验、解密�
 ## 当前发布
 
 <!-- AVDB-OTA-CURRENT-RELEASE:START -->
-- Release：[`20261215-1526`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261215-1526)
-- Manifest：[`manifest.json`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261215-1526/manifest.json)
-- 版本：`20261215-1526`
-- 加密包：[`avdb-20261215-1526.pkg.enc`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261215-1526/avdb-20261215-1526.pkg.enc)
+- Release：[`20261217-0853`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261217-0853)
+- Manifest：[`manifest.json`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261217-0853/manifest.json)
+- 版本：`20261217-0853`
+- 加密包：[`avdb-20261217-0853.pkg.enc`](https://github.com/li-peifeng/Avdb-OTA/releases/download/20261217-0853/avdb-20261217-0853.pkg.enc)
 - 签名算法：Ed25519
 - 签名 `key_id`：`2026-next`
 - 加密算法：AES-256-GCM
-- 应用内 OTA 最低镜像版本：`20261215-1439`
+- 应用内 OTA 最低镜像版本：`20261217-0853`
+- 需要更新镜像的文件：`requirements.txt`
 - 更新摘要：
+  修复部分用户升级 qBittorrent 后无法推送下载的问题，兼容账号密码和 API Key 登录。
   首次启动自动注册 JavDB 设备，修复新装或升级后无法获取登录验证码的问题。
   适配新版 JavDB App 接口，恢复登录、搜索和资源查询。此前使用网页登录的用户请重新登录一次。
   修复 JavDB App 签名失败时误判账号失效的问题，切换登录失败时保留原账号。
@@ -41,7 +43,6 @@ Manifest，下载加密的应用 Release，并在容器内完成校验、解密�
   加快 TG 监控的历史补查、机器人取链、转发和补封面，积压时可同时处理其他就绪任务。
   修复 TG 补封面在请求排队时反复超时的问题，单条失败后继续处理其它资源，并显示待处理数量和下次重试时间。
   加快资源列表翻页，以及按已入库、已下载状态筛选资源。
-  加快订阅和影片详情查找本地磁链，缩短 LTX 归档查找 ED2K 原始文件名的等待时间。
 - 公钥 keyring：[`ota-signing-keyring.json`](./ota-signing-keyring.json)
 <!-- AVDB-OTA-CURRENT-RELEASE:END -->
 
