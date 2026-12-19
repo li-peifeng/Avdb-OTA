@@ -7,10 +7,15 @@
 
 # Avdb-OTA
 
-Avdb 应用层 OTA 发布仓库。Docker 镜像中的稳定 Launcher 从这里读取公开
-Manifest，下载加密的应用 Release，并在容器内完成校验、解密、原子切换和健康检查。
+## Go 正式版
 
-## 当前发布
+[Docker Hub 的 `leolitaly/avdb:latest`](https://hub.docker.com/r/leolitaly/avdb) 提供 Linux AMD64 和 ARM64 镜像。Python 版用户请先停止旧服务、完整备份并用副本完成[首次迁移](https://github.com/li-peifeng/AVdb-Only/wiki/安装与部署#从旧版迁移到-go-版)。旧版应用内更新无法直接安装 Go 程序。
+
+Go 版在「关于 → 系统更新」检查 [`go-YYYYMMDD-HHMM` 发布](https://github.com/li-peifeng/Avdb-OTA/releases)。启动器按架构校验签名和摘要，程序与内置网页一起升级。为兼容旧版客户端，Go 包在这里显示为 **Pre-release**，GitHub 的 **Latest** 保留给 Python 版。[更新说明](https://github.com/li-peifeng/AVdb-Only/wiki/镜像自更新)
+
+## Python 版最后发布
+
+以下 Manifest 和加密包仅供旧镜像使用。
 
 <!-- AVDB-OTA-CURRENT-RELEASE:START -->
 - Release：[`20261217-1208`](https://github.com/li-peifeng/Avdb-OTA/releases/tag/20261217-1208)
