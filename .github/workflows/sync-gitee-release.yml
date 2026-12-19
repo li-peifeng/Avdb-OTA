@@ -16,6 +16,7 @@ permissions:
 
 jobs:
   sync:
+    # avdb-go-github-only-v1: mirror Python stable releases only.
     if: ${{ !startsWith(github.event.release.tag_name || inputs.tag, 'go-') }}
     concurrency:
       group: sync-gitee-release
@@ -210,16 +211,6 @@ jobs:
             }
           done
           echo "Gitee release synced: $AVDB_OTA_RELEASE_TAG"
-
-      # Carry forward the signed Go attachments before pruning any previous
-      # Python release. A new Python release remains the only Gitee latest.
-      - uses: actions/checkout@v5
-        with:
-          ref: ${{ github.event.repository.default_branch }}
-          persist-credentials: false
-          sparse-checkout: .github/scripts
-      - name: Mirror current Go assets if available
-        run: python3 -B .github/scripts/sync_go.py
 
       - name: Retain latest two GitHub releases
         shell: bash
