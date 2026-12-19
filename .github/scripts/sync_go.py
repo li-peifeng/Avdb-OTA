@@ -1,15 +1,18 @@
 """Append signed Go files to an existing Python release. Never create or edit a release."""
 from datetime import datetime
+import gzip
 import hashlib
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 import time
 from urllib import request
+import zlib
 
 GITHUB = "https://github.com/li-peifeng/Avdb-OTA"
 GITEE = "https://gitee.com/avdb/ota"
@@ -18,6 +21,8 @@ GT_API = "https://gitee.com/api/v5/repos/avdb/ota/releases"
 ARCHES = ("amd64", "arm64")
 VERSION = r"[0-9]{8}-[0-9]{4}"
 MAX = 256 << 20
+GITEE_LIMIT = 100_000_000  # Each attachment must be strictly smaller.
+CHUNK = 1 << 20
 
 
 def require(condition, message):
@@ -62,15 +67,42 @@ def destination():
     return anchor, endpoint, names
 
 
-def download(url, path, asset):
+def fetch(url, path, limit):
     # Public attachment downloads run without any API credentials or curl config.
-    size = int(asset["size"])
-    limit = (64 << 10) if path.suffix == ".json" else MAX
-    require(0 < size <= limit, "Invalid release file size")
     subprocess.run(["curl", "-q", "--fail", "--silent", "--location", "--max-redirs", "3",
                     "--proto", "=https", "--proto-redir", "=https", "--max-time", "600",
                     "--max-filesize", str(limit), "--retry", "2", "--output", path, url],
                    check=True, env={"PATH": os.environ["PATH"]})
+
+
+def verify_gzip(path, asset):
+    # Verify the original signed bytes, even if an earlier runner used a
+    # different zlib version. Read through EOF for gzip trailer validation.
+    require(0 < path.stat().st_size < GITEE_LIMIT, "Invalid Gitee compressed size")
+    remaining = asset["size"]
+    require(0 < remaining <= MAX, "Invalid original program size")
+    digest = hashlib.sha256()
+    try:
+        with gzip.open(path, "rb") as stream:
+            while chunk := stream.read(min(CHUNK, remaining + 1)):
+                remaining -= len(chunk)
+                require(remaining >= 0, "Decompressed program exceeds signed size")
+                digest.update(chunk)
+    except (EOFError, gzip.BadGzipFile, zlib.error) as exc:
+        raise ValueError(f"Invalid gzip for {path.name}") from exc
+    require(remaining == 0 and asset["digest"] == "sha256:" + digest.hexdigest(),
+            f"Decompressed size or SHA-256 mismatch for {path.name}")
+
+
+def download(url, path, asset):
+    if path.suffix == ".gz":
+        fetch(url, path, GITEE_LIMIT - 1)
+        verify_gzip(path, asset)
+        return
+    size = asset["size"]
+    limit = (64 << 10) if path.suffix == ".json" else MAX
+    require(0 < size <= limit, "Invalid release file size")
+    fetch(url, path, size)
     with path.open("rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
     require(path.stat().st_size == size and asset["digest"] == "sha256:" + digest,
@@ -82,6 +114,7 @@ def upload(endpoint, path, name):
     require(re.fullmatch(r"[a-zA-Z0-9._~+/-]+=*", token), "Invalid Gitee token")
     # Keep secrets out of the command line and never follow an upload redirect.
     status = subprocess.run(["curl", "-q", "--silent", "--config", "-", "--max-time", "600",
+                             "--connect-timeout", "25", "--http1.1", "--header", "Expect:",
                              "--output", "/dev/null", "--write-out", "%{http_code}",
                              "--form", f"file=@{path};filename={name}", endpoint],
                             input=f'header = "Authorization: Bearer {token}"\n', text=True,
@@ -101,6 +134,7 @@ def stage(release, folder):
     for original, dest in zip(binaries + manifests, binaries + [n + ".json" for n in binaries]):
         asset = assets[original]
         require(asset.get("state") == "uploaded", "Incomplete GitHub upload")
+        print(f"Downloading {original} from GitHub", flush=True)
         download(f"{GITHUB}/releases/download/{tag}/{original}", folder / dest, asset)
         files[dest] = asset
     summaries = set()
@@ -115,6 +149,22 @@ def stage(release, folder):
     return files
 
 
+def compress(files, folder):
+    # Both original binaries and signed manifests have already been checked.
+    # Prepare and verify both gzip files before uploading any attachments.
+    prepared = {}
+    for name, asset in files.items():
+        if not name.endswith(".json"):
+            target = folder / (name + ".gz")
+            with (folder / name).open("rb") as src, target.open("xb") as out:
+                with gzip.GzipFile(filename="", mode="wb", fileobj=out, compresslevel=5, mtime=0) as gz:
+                    shutil.copyfileobj(src, gz, CHUNK)
+            verify_gzip(target, asset)
+            name = target.name
+        prepared[name] = asset
+    return prepared
+
+
 def main():
     configured = os.environ["GITEE_REPOSITORY_URL"].rstrip("/").removesuffix(".git")
     require(configured == GITEE, "GITEE_REPOSITORY_URL does not match the public Avdb OTA mirror")
@@ -122,16 +172,23 @@ def main():
     if release is None:
         print("No Go release to mirror yet")
         return
+    print(f"Checking four GitHub assets for {release['tag_name']}", flush=True)
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
         files = stage(release, folder)
         anchor, endpoint, existing = destination()
+        # A complete uncompressed release remains available to older clients.
+        # Only recheck those four attachments when retrying such a release.
+        if not all(name in existing for name in files):
+            files = compress(files, folder)
+        require(all(existing.count(n) <= 1 for n in files), "Duplicate Gitee attachment")
         # Copy binaries first. Retrying never replaces or deletes an existing
         # attachment, even if a same-name attachment has the wrong digest.
         for name, asset in files.items():
-            require(existing.count(name) <= 1, "Duplicate Gitee attachment")
             if name not in existing:
+                print(f"Uploading {name} ({(folder/name).stat().st_size} bytes) to {anchor}", flush=True)
                 upload(endpoint, folder / name, name)
+            print(f"Checking public download of {name}", flush=True)
             for attempt in range(3):
                 try:
                     download(f"{GITEE}/releases/download/{anchor}/{name}", folder / name, asset)
@@ -149,6 +206,8 @@ def main():
 if __name__ == "__main__":
     try:
         main()
+    except subprocess.CalledProcessError as exc:
+        sys.exit(f"Transfer failed (curl exit {exc.returncode}). Check connectivity and retry.")
     except (OSError, KeyError, TypeError, subprocess.SubprocessError):
         sys.exit("Go mirror failed. Check releases, repository access and connectivity, then retry.")
     except ValueError as exc:
